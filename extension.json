@@ -1,7 +1,7 @@
 {
   "id": "convoro-aurora",
   "name": "Aurora",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A cosmic dark theme — animated aurora-borealis backdrop, glassmorphic surfaces, soft cyan/pink glow and a 6-palette switcher (Aurora, Sunset, Ocean, Forest, Nebula, Ember). Restyles the whole forum via Convoro's design tokens; light mode becomes a soft lavender \"Dawn\".",
   "author": "Convoro",
   "convoro": ">=1.39.0",

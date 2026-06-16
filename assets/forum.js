@@ -85,11 +85,13 @@
     "body::before{background:radial-gradient(40% 50% at 20% 20%,var(--aurora-blob-1) 0%,transparent 60%),radial-gradient(35% 45% at 80% 10%,var(--aurora-blob-2) 0%,transparent 60%),radial-gradient(45% 55% at 60% 80%,var(--aurora-blob-3) 0%,transparent 60%);animation:aurora-drift 18s ease-in-out infinite;}",
     "body::after{background:radial-gradient(40% 45% at 80% 70%,var(--aurora-blob-4) 0%,transparent 60%),radial-gradient(30% 35% at 10% 70%,var(--aurora-blob-5) 0%,transparent 60%);animation:aurora-drift 24s ease-in-out infinite reverse;}",
     "@keyframes aurora-drift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-3%,2%,0) rotate(2deg)}100%{transform:translate3d(0,0,0) rotate(0)}}",
-    // The base colour lives on <html>; body + the app wrapper go transparent so
-    // the fixed aurora blobs (z-index:-2) actually show through. Without this,
-    // Convoro's opaque body/.bg-appbg paint over the backdrop and you see nothing.
-    "html{background:rgb(var(--c-bg));}",
-    "body{background:transparent!important;}",
+    // The base + colour blobs live on the <html> CANVAS (always painted behind
+    // everything), and body / #app / the app wrapper go transparent so it shows.
+    // This is bulletproof regardless of stacking — the animated body::* blobs
+    // above just add drift on top. (Without transparency, Convoro's opaque
+    // body/.bg-appbg paint over the backdrop and you see nothing.)
+    "html{background:radial-gradient(45% 55% at 18% 18%,var(--aurora-blob-1) 0%,transparent 62%),radial-gradient(40% 50% at 84% 14%,var(--aurora-blob-2) 0%,transparent 62%),radial-gradient(50% 60% at 62% 88%,var(--aurora-blob-3) 0%,transparent 62%),radial-gradient(42% 50% at 90% 72%,var(--aurora-blob-4) 0%,transparent 62%),radial-gradient(34% 42% at 8% 74%,var(--aurora-blob-5) 0%,transparent 62%),rgb(var(--c-bg));background-attachment:fixed;}",
+    "body,#app{background:transparent!important;}",
     ".bg-appbg{background:transparent!important;}",
     // Starfield (dark only).
     ":root[data-theme='dark']::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.6) 0,transparent 100%),radial-gradient(1px 1px at 78% 32%,rgba(255,255,255,.45) 0,transparent 100%),radial-gradient(1px 1px at 42% 76%,rgba(255,255,255,.5) 0,transparent 100%),radial-gradient(1px 1px at 88% 84%,rgba(255,255,255,.4) 0,transparent 100%),radial-gradient(1px 1px at 22% 60%,rgba(255,255,255,.35) 0,transparent 100%);}",
